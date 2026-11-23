@@ -1,0 +1,126 @@
+/* Inside Devspace: the product tour. Uses the tokens set on .hero-v6. */
+
+.v6-tour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(80px, 13vh, 150px) var(--inset) clamp(64px, 10vh, 120px);
+  background: var(--paper);
+  text-align: center;
+}
+.v6-tour h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 104px);
+  font-weight: 400;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+.v6-tour h2 span { display: block; }
+.v6-tour-sub { max-width: 30em; margin: 20px 20px 0; font-size: 17px; line-height: 1.45; opacity: 0.75; }
+
+/* ── the stage: brand blue with a pixel dither, the product floating in it ── */
+.v6-tour-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1320px;
+  margin-top: clamp(40px, 6vh, 64px);
+  padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 56px) clamp(28px, 3.4vw, 48px);
+  overflow: hidden;
+  border-radius: clamp(16px, 2vw, 28px);
+  background:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.16) 1px, transparent 1.4px) 0 0 / 6px 6px,
+    radial-gradient(120% 70% at 50% 0%, #4a5ff0 0%, transparent 60%),
+    linear-gradient(180deg, var(--blue) 0%, #1b2cb8 72%, #121f8f 100%);
+  color: #fff;
+  text-align: left;
+}
+/* the dots fade out toward the bottom, where the copy sits */
+.v6-tour-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgb(14 24 120 / 0.55) 100%);
+  pointer-events: none;
+}
+.v6-tour-cloud { position: absolute; width: clamp(70px, 9vw, 130px); image-rendering: pixelated; opacity: 0.9; pointer-events: none; animation: v6-float 9s ease-in-out infinite alternate; }
+.v6-tour-cloud.is-a { top: 7%; left: 5%; }
+.v6-tour-cloud.is-b { top: 30%; right: 4%; width: clamp(54px, 6vw, 96px); animation-delay: -4s; }
+
+/* ── the window the product sits in ── */
+.v6-tour-window {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 880px, calc((100svh - 330px) * 1.5));
+  overflow: hidden;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: clamp(12px, 1.3vw, 18px);
+  background: var(--clip-bg);
+  box-shadow: 0 30px 60px -20px rgb(5 10 70 / 0.6), 0 0 0 6px rgb(255 255 255 / 0.08);
+  color: #1a1a1a;
+}
+.v6-tour-chrome { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid #ececea; background: #fff; }
+.v6-tour-chrome i { width: 9px; height: 9px; border-radius: 50%; background: #e2e2e0; }
+.v6-tour-chrome span { margin: 0 auto; padding-right: 40px; color: #8a8a88; font-size: 12px; font-weight: 500; }
+.v6-tour-screen { aspect-ratio: 3 / 2; background: var(--clip-bg); container-type: inline-size; }
+.v6-tour-screen video { display: block; width: 100%; height: 100%; object-fit: contain; animation: v6-tour-in 0.4s ease both; }
+.v6-tour-screen > .app-ui { animation: v6-tour-in 0.4s ease both; }
+@keyframes v6-tour-in { from { opacity: 0; } }
+
+/* ── title and three points along the bottom of the stage ── */
+.v6-tour-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: clamp(28px, 4vw, 52px);
+  animation: v6-tour-copy 0.5s var(--ease) both;
+}
+@keyframes v6-tour-copy { from { opacity: 0; translate: 0 10px; } }
+.v6-tour-copy h3 { margin: 0; font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; letter-spacing: -0.02em; }
+.v6-tour-copy ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); margin: 22px 0 0; padding: 0; list-style: none; }
+.v6-tour-copy li { display: grid; gap: 6px; padding-top: 14px; border-top: 1.5px solid rgb(255 255 255 / 0.28); font-size: 15px; line-height: 1.45; }
+.v6-tour-copy li:first-child { border-top-color: var(--lime); }
+.v6-tour-copy li span { opacity: 0.72; }
+
+/* ── tab bar under the stage: pills, the active one fills as its part plays, and a pause ── */
+.v6-tour-bar { --t: 0; display: flex; align-items: center; gap: 8px; max-width: 100%; margin-top: 18px; }
+.v6-tour-tabs { display: flex; gap: 4px; max-width: 100%; padding: 4px; overflow-x: auto; border-radius: 999px; background: var(--ink); scrollbar-width: none; }
+.v6-tour-tabs::-webkit-scrollbar { display: none; }
+.v6-tour-tabs button, .v6-tour-pause {
+  position: relative;
+  flex: none;
+  height: 36px;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.62);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.v6-tour-tabs button:hover { color: #fff; }
+.v6-tour-tabs button.is-active { background: #fff; color: var(--ink); }
+.v6-tour-tabs button i { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--lime); transform-origin: left; scale: 0 1; }
+.v6-tour-tabs button.is-active i { scale: var(--t) 1; }
+.v6-tour-pause { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--ink); color: #fff; }
+.v6-tour-pause svg { width: 12px; }
+
+@media (max-width: 760px) {
+  .v6-tour-copy ul { grid-template-columns: 1fr; gap: 12px; }
+  .v6-tour-copy li { grid-template-columns: 9.5em 1fr; gap: 10px; }
+  .v6-tour-screen { aspect-ratio: 4 / 5; }
+  .v6-tour-cloud { display: none; }
+  .v6-tour-bar { width: 100%; }
+  .v6-tour-tabs { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v6-tour-cloud, .v6-tour-copy, .v6-tour-screen video, .v6-tour-screen > .app-ui { animation: none; }
+}

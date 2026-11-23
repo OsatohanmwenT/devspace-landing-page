@@ -250,11 +250,10 @@
 .v6-face-art { display: block; width: 100%; height: 100%; overflow: visible; image-rendering: pixelated; }
 /* hover: this one comes forward, the rest step back */
 .v6-face { pointer-events: auto; }
-.v6-face-art, .v6-role { transition: scale 0.5s var(--ease), opacity 0.3s ease, filter 0.3s ease; }
+.v6-face-art, .v6-role { transition: scale 0.5s var(--ease), opacity 0.15s ease, filter 0.15s ease; }
 .v6-face:hover { z-index: 2; }
-.v6-face:hover .v6-face-art { scale: 1.3; }
-.v6-face:hover .v6-role { scale: 1.12; }
-.v6-faces:has(.v6-face:hover) .v6-face:not(:hover) > * { opacity: 0.3; filter: blur(1px); }
+/* only the sticker and its tag dim: a closing card must fade to nothing, not to 30% */
+.v6-faces:has(.v6-face:hover) .v6-face:not(:hover) > :is(.v6-face-art, .v6-role) { opacity: 0.3; filter: blur(1px); transition-delay: 0.09s; }
 /* the role tag, as on the reference: a little label stuck across the bottom edge of the card */
 .v6-role {
   position: absolute;

@@ -3,7 +3,9 @@ import type React from "react";
 import { smoothFollow } from "../../lib/smooth-scroll";
 import Cta from "./cta";
 import { PixelSticker } from "./pixel-stickers";
+import { RolePeek } from "./role-peek";
 import Question from "./question";
+import Tour from "./tour";
 import "./hero-v6.css";
 
 /* One column, one focus. The eye runs straight down the centre:
@@ -25,7 +27,8 @@ const POSES = [
 ] as const;
 
 /* Eight paths in the side gutters, four a side: one pixel-art object per role, with its
-   role tag stuck underneath. Hover one and it comes forward; the others step back. */
+   role tag stuck underneath. Hover one and it opens into a card showing what you would build
+   on that path (role-peek.tsx); the others step back. */
 const FACES = [
   { id: "frontend", side: "l", x: 5, y: 6, size: 0.95, delay: 0, depth: 22, role: "Frontend", tagRot: -4 },
   { id: "data", side: "l", x: 15, y: 29, size: 0.82, delay: -2.4, depth: 12, role: "Data", tagRot: 3 },
@@ -231,10 +234,12 @@ const HeroV6 = () => {
               <div
                 key={f.id}
                 className={`v6-face v6-face-${f.side}`}
-                style={{ "--x": `${f.x}%`, "--y": `${f.y}%`, "--k": f.size, "--d": `${f.delay}s`, "--depth": f.depth, "--tag-r": `${f.tagRot}deg` } as React.CSSProperties}
+                data-open={f.y < 40 ? "down" : "up"}
+                style={{ "--xn": f.x, "--x": `${f.x}%`, "--y": `${f.y}%`, "--k": f.size, "--d": `${f.delay}s`, "--depth": f.depth, "--tag-r": `${f.tagRot}deg` } as React.CSSProperties}
               >
                 <PixelSticker name={f.id} className="v6-face-art" />
                 <span className="v6-role">{f.role}</span>
+                <RolePeek id={f.id} role={f.role} />
               </div>
             );
           })}
@@ -249,6 +254,7 @@ const HeroV6 = () => {
       </div>
 
       <Question />
+      <Tour />
       <Cta />
     </div>
   );
