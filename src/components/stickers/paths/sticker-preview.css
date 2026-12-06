@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@400..700&display=swap");
+
+.sp {
+  --ink: #10004a;
+  --blue: #253bdf;
+  --paper: #f7f6f3;
+  --lime: #d9fa3e;
+  min-height: 100vh;
+  padding: 48px clamp(16px, 4vw, 56px) 96px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Familjen Grotesk", sans-serif;
+}
+.sp h1,
+.sp h2 {
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.sp h1 { font-size: clamp(48px, 7vw, 96px); line-height: 0.95; }
+.sp h2 { font-size: 32px; margin: 56px 0 16px; }
+.sp-head p { margin: 12px 0 20px; font-size: 17px; }
+
+.sp-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sp-controls button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.sp-controls button[aria-pressed="true"] { background: var(--lime); }
+.sp-controls label { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+
+.sp-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--sp-size) * 3.6 + 64px)), 1fr));
+  gap: 20px;
+}
+.sp-path {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 18px 20px 20px;
+}
+.sp-path h3 { margin: 0; font-size: 19px; display: flex; justify-content: space-between; gap: 8px; }
+.sp-path h3 span {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  align-self: start;
+  white-space: nowrap;
+}
+.sp-path > code { font-size: 12px; opacity: 0.6; }
+.sp ul { list-style: none; margin: 0; padding: 0; }
+.sp-path ul { display: flex; flex-wrap: wrap; gap: 14px 10px; margin-top: 14px; }
+.sp li { display: flex; flex-direction: column; align-items: center; gap: 4px; width: calc(var(--sp-size) + 12px); }
+.sp li span { font-size: 11px; text-align: center; opacity: 0.75; word-break: break-word; }
+.sp-sticker {
+  width: var(--sp-size);
+  height: var(--sp-size);
+  filter: drop-shadow(2px 3px 0 rgb(16 0 74 / 0.25));
+}
+
+.sp-all {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--sp-size) + 40px), 1fr));
+  gap: 24px 12px;
+  margin-top: 40px !important;
+}
+.sp-all li { width: auto; }
+.sp-all small { font-size: 11px; color: var(--blue); }
+.sp-all li.is-unused small { color: #ff3b30; font-weight: 700; }
+.sp-sep { width: 1px; height: 28px; background: var(--ink); opacity: 0.3; margin: 0 4px; }

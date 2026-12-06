@@ -1,0 +1,20 @@
+/* The page's colour tokens plus the same accents as the pixel set, for the vector stickers. */
+export const K = "#10004a"; // ink
+export const B = "#253bdf"; // brand blue
+export const LB = "#5c7dff"; // light blue
+export const PB = "#d6e4fb"; // pale blue
+export const W = "#ffffff";
+export const L = "#d9fa3e"; // lime
+export const V = "#b9b3f0"; // lavender
+export const N = "#1f3473"; // navy
+export const O = "#ff7b00"; // orange
+export const R = "#ff3b30"; // red
+export const Y = "#ffd23f"; // yellow
+export const S = "#aab3d6"; // grey-blue
+export const G = "#21b26b"; // green
+export const M = "#ff6fae"; // pink
+export const T = "#19c2c9"; // teal
+export const C = "#9a5b34"; // brown
+export const E = "#e4e6f2"; // light grey
+export const D = "#5a5f86"; // slate
+export const PAPER = "#f7f6f3";
