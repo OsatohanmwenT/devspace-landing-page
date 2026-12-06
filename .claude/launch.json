@@ -10,6 +10,22 @@
       ],
       "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "app",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "C:/Users/OSATO OSARENKHOE/train/devspace_frontend_v2",
+        "run",
+        "dev",
+        "--port",
+        "3100"
+      ],
+      "port": 3100,
+      "env": {
+        "BACKEND_API_ORIGIN": "http://localhost:3001"
+      }
     }
   ]
 }
